@@ -28,7 +28,26 @@ def create_array(is_auto):
                 i_line.append(x)
             massive.append(i_line)
 
-def show_array():
+def show_array(massive):
     print(f'Заданный массив с размерностью {n} {m}')
     for line in massive:
         print(line)
+
+def function_14():
+    max_abs = 0
+    for line in massive:
+        for e in line:
+            if abs(e) > max_abs:
+                max_abs = e
+    if max_abs == 0:
+        print('Хотябы один элемент массива должен быть не ноль')
+        return [0]
+    
+    new_massive = []
+    for i in range(n):
+        i_line = []
+        for j in range(m):
+            i_line.append(massive[i][j]/max_abs)
+        new_massive.append(i_line)
+
+    return new_massive
