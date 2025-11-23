@@ -27,3 +27,8 @@ def create_array(is_auto):
                 x = int(input(f'Введите число под индексом {i} {j}: '))
                 i_line.append(x)
             massive.append(i_line)
+
+def show_array():
+    print(f'Заданный массив с размерностью {n} {m}')
+    for line in massive:
+        print(line)
