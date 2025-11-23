@@ -51,3 +51,22 @@ def function_14():
         new_massive.append(i_line)
 
     return new_massive
+
+def function_17(massive):
+    reversed_array = []
+    for j in range(m):
+        j_line = []
+        for i in range(n):
+            j_line.append(massive[i][j])
+        j_line.sort()
+        reversed_array.append(j_line)
+
+    sorted_array = []
+    for j in range(n):
+        j_line = []
+        for i in range(m):
+            j_line.append(reversed_array[i][j])
+        sorted_array.append(j_line)
+    
+    return sorted_array
+    
