@@ -25,7 +25,11 @@ def create_array(is_auto):
         for i in range(n):
             i_line = []
             for j in range(m):
-                x = int(input(f'Введите число под индексом {i} {j}: '))
+                try:
+                    x = int(input(f'Введите число под индексом {i} {j}: '))
+                except Exception:
+                    print(f'Произошла ошибка, эллемент по индексом {i} {j} был задан как число 0')
+                    x = 0
                 i_line.append(x)
             massive.append(i_line)
 
