@@ -88,3 +88,29 @@ def function_18(massive):
     new_massive.append(first_line)
 
     return new_massive
+
+def function_21(massive):
+    # Найти столбец с наибольшей суммой элементов.
+    reversed_array = []
+    for j in range(m):
+        j_line = []
+        for i in range(n):
+            j_line.append(massive[i][j])
+        reversed_array.append(j_line)
+
+    max_column = None
+    max_column_sum = 0
+    max_column_index = 0
+    for i in range(m):
+        if sum(reversed_array[i]) > max_column_sum:
+            max_column_sum = sum(reversed_array[i])
+            max_column_index = i
+            max_column = reversed_array[i]
+
+    return max_column_index, max_column, max_column_sum
+
+input_dimensions(4, 6)
+create_array(True)
+show_array(massive)
+mc_i, mc, mc_s = function_21(massive)
+print(mc_i, mc_s, mc)
