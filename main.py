@@ -1,4 +1,3 @@
-import numpy as np
 import random
 
 is_massive = False
@@ -70,3 +69,15 @@ def function_17(massive):
     
     return sorted_array
     
+def function_18(massive):
+    first_line = massive[0]
+    last_line = massive[-1]
+    new_massive = []
+    new_massive.append(last_line)
+    for i in range(n):
+        if i == 0 or i == n-1:
+            continue
+        new_massive.append(massive[i])
+    new_massive.append(first_line)
+
+    return new_massive
