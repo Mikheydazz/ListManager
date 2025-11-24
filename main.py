@@ -6,11 +6,13 @@ n = 0
 m = 0
 
 def input_dimensions(a, b):
+    # Задать размерность массива
     global n, m
     n = a
     m = b
 
 def create_array(is_auto):
+    # Заполнение массива
     global massive
     massive = []
     if is_auto:
@@ -28,11 +30,14 @@ def create_array(is_auto):
             massive.append(i_line)
 
 def show_array(massive):
+    # Отобразить массив
     print(f'Заданный массив с размерностью {n} {m}')
     for line in massive:
         print(line)
 
 def function_14():
+    # Получить новый массив путем деления всех элементов данного
+    # массива на его больший по модулю элемент
     max_abs = 0
     for line in massive:
         for e in line:
@@ -52,6 +57,7 @@ def function_14():
     return new_massive
 
 def function_17(massive):
+    # Упорядочить по возрастанию элементы каждого столбца массива
     reversed_array = []
     for j in range(m):
         j_line = []
@@ -70,6 +76,7 @@ def function_17(massive):
     return sorted_array
     
 def function_18(massive):
+    # Поменять местами первую и последнюю строки
     first_line = massive[0]
     last_line = massive[-1]
     new_massive = []
