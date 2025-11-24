@@ -108,3 +108,17 @@ def function_21(massive):
             max_column = reversed_array[i]
 
     return max_column_index, max_column, max_column_sum
+
+def function_24(massive):
+    # Найти номер строки и столбца максимального элемента массива.
+    max_element = 0
+    l_index = 0
+    c_index = 0
+    for i in range(n):
+        for j in range(m):
+            if massive[i][j] > max_element:
+                max_element = massive[i][j]
+                l_index = i
+                c_index = j
+
+    return l_index, c_index, max_element
