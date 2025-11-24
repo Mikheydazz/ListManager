@@ -108,9 +108,3 @@ def function_21(massive):
             max_column = reversed_array[i]
 
     return max_column_index, max_column, max_column_sum
-
-input_dimensions(4, 6)
-create_array(True)
-show_array(massive)
-mc_i, mc, mc_s = function_21(massive)
-print(mc_i, mc_s, mc)
