@@ -122,3 +122,109 @@ def function_24(massive):
                 c_index = j
 
     return l_index, c_index, max_element
+
+while True:
+    print('-'*15)
+    print('ВЫБЕРИТЕ ДЕЙСТВИЕ')
+    print('1 - Ввести размерность массива')
+    print('2 - Задать значения массива')
+    print('3 - Отобразить массив')
+    print('0 - Выход')
+    print('---= Действия с массивом =---')
+    print('a - Получить новый массив путем деления всех элементов' \
+    ' данного массива на его больший по модулю элемент')
+    print('b - Упорядочить по возрастанию элементы каждого столбца массива')
+    print('c - Поменять местами первую и последнюю строки')
+    print('d - Найти столбец с наибольшей суммой элементов')
+    print('e - Найти номер строки и столбца максимального элемента массива')
+
+    task = input('Ввод: ')
+    if task == '1':
+        try:
+            n = int(input('Введите число строк в массиве: '))
+            m = int(input('Введите столбцов строк в массиве: '))
+            if n >= 0 and m >= 0:
+                input_dimensions(n, m)
+                print('Успешно')
+            else:
+                print("Произошла ошибка, число строк и столбцов должно быть целым положительным числом")
+                back = input('Назад...')
+        except Exception:
+            print("Произошла ошибка, число строк и столбцов должно быть целым положительным числом")
+            back = input('Назад...')
+    elif task == '2':
+        choice = int(input("0 - автозаполнение | 1 - заполнение вручную: "))
+        if choice == 1:
+            create_array(False)
+        elif choice == 0:
+            create_array(True)
+        else:
+            print('Ошибка. Массив был автозаполнен')
+            create_array(True)
+
+        back = input('Назад...')
+
+    elif task == '3':
+        show_array(massive)
+        back = input('Назад...')
+    elif task == '0':
+        print('До свидания')
+        break
+    elif task == 'a':
+        new_massive = function_14()
+        show_array(new_massive)
+
+        print('Заменить старый массив новым?')
+        print('1 - Да / 0 - Нет')
+        choice = int(input('Ввод: '))
+        if choice == 1:
+            print("Замена массива")
+            massive = new_massive
+        else:
+            print("Массив не был заменён")
+
+        back = input('Назад...')
+
+    elif task == 'b':
+        new_massive = function_17(massive)
+        show_array(new_massive)
+
+        print('Заменить старый массив новым?')
+        print('1 - Да / 0 - Нет')
+        choice = int(input('Ввод: '))
+        if choice == 1:
+            print("Замена массива")
+            massive = new_massive
+        else:
+            print("Массив не был заменён")
+
+        back = input('Назад...')
+
+    elif task == 'c':
+        new_massive = function_18(massive)
+        show_array(new_massive)
+
+        print('Заменить старый массив новым?')
+        print('1 - Да / 0 - Нет')
+        choice = int(input('Ввод: '))
+        if choice == 1:
+            print("Замена массива")
+            massive = new_massive
+        else:
+            print("Массив не был заменён")
+
+        back = input('Назад...')
+    
+    elif task == 'd':
+        max_column_index, max_column, max_column_sum = function_21(massive)
+        print(f'Столбец с наибольшей суммой элементов: {max_column_index}')
+        print(f'Элементы столбца: {max_column}')
+        print(f'Сумма элементов: {max_column_sum}')
+
+        back = input('Назад...')
+
+    elif task == 'e':
+        l_index, c_index, max_element = function_24(massive)
+        print(f'Максимальный элемент {max_element} найден в строке {l_index} и столбце {c_index}')
+
+        back = input('Назад...')
